@@ -7,7 +7,7 @@ import logging
 from web_app.src.core.logger import setup_logger
 
 
-load_dotenv()
+load_dotenv(dotenv_path="web.env")
 
 
 @dataclass

@@ -1,0 +1,1 @@
+from telegram_bot.keyboards.main_inline import get_main_keyboard

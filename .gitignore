@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Venv
+.venv
+
+# Файлы IDE
+.idea/
+
+# Other
+promapp
+
+# Logs
+.log
+
