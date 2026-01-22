@@ -1,0 +1,305 @@
+/* ================== RESET ================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none;
+    font-size: 1rem; /* базовый размер для rem */
+}
+
+/* ================= BODY ================= */
+body {
+    background: linear-gradient(135deg, #0a1929 0%, #1a365d 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    cursor: crosshair;
+}
+
+/* ================= GAME LAYER ================= */
+.game-area {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.map-container {
+    position: absolute;
+    inset: 0;
+    background-image: url("map_game.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.map-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        transparent 30%,
+        rgba(8, 20, 40, 0.7) 70%,
+        rgba(8, 20, 40, 0.9) 100%
+    );
+    z-index: 1;
+}
+
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000; /* выше всех остальных элементов */
+    pointer-events: auto; /* убедиться, что клики проходят */
+}
+
+#gameOverScreen {
+    opacity: 0;
+}
+
+/* ================= BASE ================= */
+.base {
+    position: absolute;
+    width: 4.5vw;
+    height: 4.5vw;
+    background: radial-gradient(circle, #2a8cff 20%, #0052cc 80%);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 0.2rem solid #ff6b00;
+    box-shadow: 0 0 0.3rem rgba(42, 140, 255, 0.9);
+    z-index: 3;
+}
+
+/* ================= HUD LAYER ================= */
+.container {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* ---------- STATS ---------- */
+.stats-container {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95vw;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    pointer-events: auto;
+}
+
+.stat {
+    text-align: center;
+    padding: 0.5rem;
+    background: rgba(30, 60, 90, 0.7);
+    border-radius: 0.6rem;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #4dabf7;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #a0d2ff;
+}
+
+/* ---------- HEALTH ---------- */
+.health-bar {
+    position: fixed;
+    bottom: 8vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60vw;
+    height: 1.4vh;
+    background: rgba(0,0,0,0.5);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4757, #ff9f43, #2ed573);
+    width: 100%;
+    transition: width 0.3s;
+}
+
+/* ---------- CONTROLS ---------- */
+.controls {
+    position: fixed;
+    bottom: 2vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95vw;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 20;
+    pointer-events: auto;
+}
+
+.btn {
+    flex: 1;
+    padding: 0.8rem;
+    font-size: 0.85rem;
+    background: linear-gradient(145deg, #ff6b00, #cc5500);
+    color: white;
+    border: none;
+    border-radius: 0.6rem;
+    font-weight: bold;
+    box-shadow: 0 0.4rem 0 #993d00;
+}
+
+.btn:active {
+    transform: translateY(0.2rem);
+    box-shadow: 0 0.2rem 0 #993d00;
+}
+
+.btn:disabled {
+    background: #555;
+    box-shadow: none;
+}
+
+/* ================= ENEMY AVATARS ================= */
+.enemy-avatar {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.enemy-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.enemy-avatar.normal {
+    width: 3vw;
+    height: 3vw;
+    border: 0.2rem solid #ff6b81;
+}
+
+.enemy-avatar.armored {
+    width: 4vw;
+    height: 4vw;
+    border: 0.25rem solid #a4b0be;
+}
+
+.enemy-avatar.boss {
+    width: 5vw;
+    height: 5vw;
+    border: 0.3rem solid #ffbe76;
+}
+
+/* ---------- HEALTH BAR ABOVE ENEMY ---------- */
+.avatar-health-bar {
+    position: absolute;
+    top: -1vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 0.4vh;
+    background: rgba(0,0,0,0.6);
+    border-radius: 0.2rem;
+    overflow: hidden;
+}
+
+.avatar-health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2ed573, #ff9f43, #ff4757);
+}
+
+/* ================= EFFECTS ================= */
+.damage-text {
+    position: absolute;
+    color: #ff6b81;
+    font-weight: bold;
+    z-index: 50;
+    animation: floatUp 1s forwards, fadeOut 1s forwards;
+    font-size: 1.2rem;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-4vh) scale(1.2); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; }
+}
+
+.hit-effect {
+    position: absolute;
+    width: 3vw;
+    height: 3vw;
+    border: 0.3rem solid #ff4757;
+    border-radius: 50%;
+    z-index: 40;
+    animation: expand 0.3s forwards;
+}
+
+@keyframes expand {
+    to { transform: scale(2); opacity: 0; }
+}
+
+/* ================= CURSOR (DESKTOP ONLY) ================= */
+.cursor-dot,
+.cursor-circle,
+.crosshair {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+@media (pointer: coarse) {
+    .cursor-dot,
+    .cursor-circle,
+    .crosshair {
+        display: none !important;
+    }
+}
+
+/* ================= ROTATION WARNING ================= */
+#rotateWarning {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    font-size: 2rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    text-align: center;
+}
+
+/* ================= MOBILE CLEANUP ================= */
+@media (max-width: 1024px) {
+    .header,
+    .instructions,
+    .upgrades-panel,
+    .avatar-upload-section {
+        display: none;
+    }
+}

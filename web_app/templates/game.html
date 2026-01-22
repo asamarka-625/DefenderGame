@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="screen-orientation" content="landscape">
+    <meta name="orientation" content="landscape">
+    <link rel="stylesheet" href="/static/css/game.css">
+    <title>Защита базы CS: Прицельный огонь</title>
+</head>
+<div id="rotateWarning">
+    🔄 Поверните телефон горизонтально
+</div>
+<body>
+    <!-- Кастомный курсор -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-circle" id="cursorCircle"></div>
+    <div class="crosshair" id="crosshair">
+        <div class="crosshair-line crosshair-h"></div>
+        <div class="crosshair-line crosshair-v"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="game-title">🎯 ЗАЩИТА БАЗЫ: ПРИЦЕЛЬНЫЙ ОГОНЬ</h1>
+            <p>Куда курсор - туда стрельба! Управляй спреем, защищай базу, зарабатывай койны!</p>
+        </div>
+
+        <!-- СЕКЦИЯ ЗАГРУЗКИ АВАТАРКИ -->
+        <div class="avatar-upload-section">
+            <h3>📸 ЗАГРУЗИТЕ СВОЙ АВАТАР</h3>
+            <div class="avatar-preview" id="avatarPreview">
+                <div class="default-avatar">👤</div>
+            </div>
+            <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+            <button class="upload-btn" onclick="document.getElementById('avatarUpload').click()">
+                📁 ВЫБРАТЬ ФОТО
+            </button>
+            <p style="color: #a0d2ff; font-size: 0.9rem; margin-top: 10px;">Выберите фото для своего аватара в игре</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat">
+                <div class="stat-value" id="coins">0</div>
+                <div class="stat-label">⚡ КОЙНЫ</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">🏆 СЧЁТ</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="wave">1</div>
+                <div class="stat-label">🌊 ВОЛНА</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="health">100</div>
+                <div class="stat-label">❤️ ЗДОРОВЬЕ</div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="map-container" id="mapContainer"></div>
+            <div class="map-overlay"></div>
+            <div class="base" id="base">
+                <!-- Аватар игрока будет отображаться внутри базы -->
+                <div class="avatar-preview" id="playerAvatar" style="width: 100%; height: 100%; border: none; background: transparent;">
+                    <div class="default-avatar">👤</div>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+
+            <div id="gameOverScreen">
+                <h2>💀 БАЗА ЗАХВАЧЕНА!</h2>
+                <p>Достигнутая волна: <span id="finalWave">1</span></p>
+                <p>Итоговый счёт: <span id="finalScore">0</span></p>
+                <p>Заработано койнов: <span id="finalCoins">0</span></p>
+                <button class="btn" onclick="restartGame()">
+                    🔄 НАЧАТЬ ЗАНОВО
+                </button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="startWave()" id="waveButton">
+                🚀 НАЧАТЬ ВОЛНУ
+            </button>
+            <button class="btn" onclick="toggleSprayMode()" id="sprayButton">
+                Прицельный
+            </button>
+            <button class="btn" onclick="toggleRoutes()" id="routesButton">
+                🗺️ Показать маршруты
+            </button>
+        </div>
+
+        <div class="upgrades-panel">
+            <h3>⚙️ СИСТЕМА УЛУЧШЕНИЙ</h3>
+            <div class="upgrade-row">
+                <div class="upgrade-item">
+                    <div class="upgrade-title">🎯 ТОЧНОСТЬ</div>
+                    <div class="upgrade-desc">Уменьшает разброс пуль, увеличивает точность стрельбы</div>
+                    <div class="upgrade-cost" id="accuracyCost">100 койнов</div>
+                    <button class="btn" onclick="upgradeAccuracy()" style="width: 100%; margin-top: 10px;">
+                        УЛУЧШИТЬ
+                    </button>
+                </div>
+
+                <div class="upgrade-item">
+                    <div class="upgrade-title">⚡ СКОРОСТЬ СТРЕЛЬБЫ</div>
+                    <div class="upgrade-desc">Увеличивает скорость стрельбы и снижает задержку</div>
+                    <div class="upgrade-cost" id="fireRateCost">150 койнов</div>
+                    <button class="btn" onclick="upgradeFireRate()" style="width: 100%; margin-top: 10px;">
+                        УЛУЧШИТЬ
+                    </button>
+                </div>
+
+                <div class="upgrade-item">
+                    <div class="upgrade-title">💥 УРОН ПУЛИ</div>
+                    <div class="upgrade-desc">Увеличивает урон каждой пули в 2 раза</div>
+                    <div class="upgrade-cost" id="damageCost">200 койнов</div>
+                    <button class="btn" onclick="upgradeDamage()" style="width: 100%; margin-top: 10px;">
+                        УЛУЧШИТЬ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>🎮 КАК ИГРАТЬ:</h3>
+            <div class="instructions-list">
+                <div class="instruction-item">🎯 <strong>Наводи курсор мыши</strong> на врагов - турель стреляет автоматически в точку курсора</div>
+                <div class="instruction-item">🔫 <strong>Удерживай ЛКМ</strong> для непрерывного огня с разбросом (спрей)</div>
+                <div class="instruction-item">⚡ <strong>Зарабатывай койны</strong> за убийство врагов и улучшай свою оборону</div>
+                <div class="instruction-item">🛡️ <strong>Защищай центральную базу</strong> - не дай врагам до неё дотронуться</div>
+                <div class="instruction-item">💣 <strong>Используй МОЩНЫЙ ВЫСТРЕЛ</strong> для уничтожения групп врагов</div>
+                <div class="instruction-item">🔄 <strong>Переключай режимы стрельбы</strong> между точным и спрей-огнём</div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/game.js"></script>
+</body>
+</html>
